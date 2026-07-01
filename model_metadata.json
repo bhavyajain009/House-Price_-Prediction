@@ -1,0 +1,52 @@
+{
+    "best_model": "Gradient Boosting",
+    "metrics": {
+        "mae": 17.233993640740373,
+        "rmse": 30.524919852730452,
+        "r2": 0.9589760269049094
+    },
+    "all_model_comparison": {
+        "Linear Regression": {
+            "mae": 39.03863646692602,
+            "rmse": 58.895271087519646,
+            "r2": 0.8472822544503935
+        },
+        "Random Forest": {
+            "mae": 22.488696495567083,
+            "rmse": 37.5910614977919,
+            "r2": 0.9377846092556845
+        },
+        "Gradient Boosting": {
+            "mae": 17.233993640740373,
+            "rmse": 30.524919852730452,
+            "r2": 0.9589760269049094
+        }
+    },
+    "features": [
+        "Super_Builtup_Area_SqFt",
+        "BHK",
+        "Bathrooms",
+        "City_Tier",
+        "Locality_Rating",
+        "Distance_to_Metro_Km",
+        "Distance_to_IT_Park_Km",
+        "Property_Age_Years",
+        "Furnishing_Status",
+        "Gated_Society_Amenities"
+    ],
+    "feature_importances": {
+        "Super_Builtup_Area_SqFt": 0.5195580092630316,
+        "City_Tier": 0.3255194580410528,
+        "Property_Age_Years": 0.038630085663059234,
+        "Locality_Rating": 0.03519828145776522,
+        "Distance_to_IT_Park_Km": 0.03037792200822866,
+        "Distance_to_Metro_Km": 0.029735106055582473,
+        "Gated_Society_Amenities": 0.01715964664730281,
+        "BHK": 0.002627169663142237,
+        "Bathrooms": 0.0006268467294505382,
+        "Furnishing_Status": 0.0005674744713843224
+    },
+    "training_samples": 1760,
+    "test_samples": 440,
+    "currency": "INR_Lakhs"
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether India Valuation | AI Real Estate Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="ambient-background">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <header class="app-header">
+        <div class="logo-container">
+            <div class="logo-icon">🇮🇳</div>
+            <div class="logo-text">
+                <h1>Aether Real Estate India</h1>
+                <span class="subtitle">AI-Powered Housing Intelligence • Lakhs & Crores</span>
+            </div>
+        </div>
+        <div class="header-badges">
+            <div class="badge status-badge">
+                <span class="pulse-dot"></span> ML Engine Online
+            </div>
+            <div class="badge model-badge" id="header-model-info">
+                Gradient Boosting (R² = 95.9%)
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="predictor">
+                <span class="tab-icon">🔮</span> Price Predictor (INR)
+            </button>
+            <button class="tab-btn" data-tab="analytics">
+                <span class="tab-icon">📊</span> Indian Market Analytics
+            </button>
+            <button class="tab-btn" data-tab="dataset">
+                <span class="tab-icon">📋</span> Dataset Explorer
+            </button>
+        </nav>
+
+        <!-- PREDICTOR TAB -->
+        <section id="predictor-tab" class="tab-content active">
+            <div class="presets-section">
+                <h3>Quick Indian Property Archetypes</h3>
+                <div class="preset-cards">
+                    <div class="preset-card" onclick="applyPreset(1850, 3, 3, 1, 9.2, 0.8, 4.0, 1, 2, 1)">
+                        <div class="preset-icon">🏙️</div>
+                        <h4>Bengaluru Koramangala 3 BHK</h4>
+                        <p>Tier 1 Prime • Fully Furnished • Near Metro</p>
+                    </div>
+                    <div class="preset-card" onclick="applyPreset(1200, 2, 2, 2, 7.5, 2.5, 3.5, 3, 1, 1)">
+                        <div class="preset-icon">🏢</div>
+                        <h4>Hyderabad Gachibowli 2 BHK</h4>
+                        <p>Tier 2 IT Hub • Gated Society • Semi-Furnished</p>
+                    </div>
+                    <div class="preset-card" onclick="applyPreset(2800, 4, 4, 1, 9.5, 1.2, 8.0, 2, 2, 1)">
+                        <div class="preset-icon">🏯</div>
+                        <h4>Mumbai Powai / Worli Luxury Villa</h4>
+                        <p>Ultra Prime • 2,800 SqFt • Elite Amenities</p>
+                    </div>
+                    <div class="preset-card" onclick="applyPreset(950, 2, 2, 3, 6.8, 5.0, 12.0, 6, 0, 0)">
+                        <div class="preset-icon">🏘️</div>
+                        <h4>Standard Suburban 2 BHK</h4>
+                        <p>Tier 3 City / Suburb • Unfurnished • Economy</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="predictor-grid">
+                <!-- Inputs Column -->
+                <div class="card glass-card form-column">
+                    <div class="card-header">
+                        <h2>Property Specifications</h2>
+                        <button class="btn-reset" onclick="resetForm()">Reset Defaults</button>
+                    </div>
+                    
+                    <form id="prediction-form" onsubmit="return false;">
+                        <div class="input-group">
+                            <div class="input-header">
+                                <label for="Super_Builtup_Area_SqFt">Super Built-up Area (Sq. Ft.)</label>
+                                <span class="input-val" id="val-Super_Builtup_Area_SqFt">1,350 sqft</span>
+                            </div>
+                            <input type="range" id="Super_Builtup_Area_SqFt" min="500" max="5000" step="50" value="1350" oninput="updateVal('Super_Builtup_Area_SqFt', this.value + ' sqft'); triggerPrediction();">
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <div class="input-header">
+                                    <label for="BHK">Configuration (BHK)</label>
+                                    <span class="input-val" id="val-BHK">3 BHK</span>
+                                </div>
+                                <input type="range" id="BHK" min="1" max="5" step="1" value="3" oninput="updateVal('BHK', this.value + ' BHK'); triggerPrediction();">
+                            </div>
+                            <div class="input-group">
+                                <div class="input-header">
+                                    <label for="Bathrooms">Bathrooms</label>
+                                    <span class="input-val" id="val-Bathrooms">2.0 Baths</span>
+                                </div>
+                                <input type="range" id="Bathrooms" min="1" max="5" step="0.5" value="2.0" oninput="updateVal('Bathrooms', parseFloat(this.value).toFixed(1) + ' Baths'); triggerPrediction();">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <div class="input-header">
+                                    <label for="City_Tier">City / Locality Tier</label>
+                                    <span class="input-val" id="val-City_Tier">Tier 2: IT Corridor</span>
+                                </div>
+                                <input type="range" id="City_Tier" min="1" max="3" step="1" value="2" oninput="updateTierVal(this.value); triggerPrediction();">
+                            </div>
+                            <div class="input-group">
+                                <div class="input-header">
+                                    <label for="Locality_Rating">Locality Infrastructure Score</label>
+                                    <span class="input-val rating-badge" id="val-Locality_Rating">7.8 / 10</span>
+                                </div>
+                                <input type="range" id="Locality_Rating" min="2.0" max="10.0" step="0.1" value="7.8" oninput="updateVal('Locality_Rating', parseFloat(this.value).toFixed(1) + ' / 10'); triggerPrediction();">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <div class="input-header">
+                                    <label for="Distance_to_Metro_Km">Distance to Metro Station</label>
+                                    <span class="input-val" id="val-Distance_to_Metro_Km">2.0 Km</span>
+                                </div>
+                                <input type="range" id="Distance_to_Metro_Km" min="0.2" max="15.0" step="0.2" value="2.0" oninput="updateVal('Distance_to_Metro_Km', parseFloat(this.value).toFixed(1) + ' Km'); triggerPrediction();">
+                            </div>
+                            <div class="input-group">
+                                <div class="input-header">
+                                    <label for="Distance_to_IT_Park_Km">Distance to IT Park / CBD</label>
+                                    <span class="input-val" id="val-Distance_to_IT_Park_Km">4.5 Km</span>
+                                </div>
+                                <input type="range" id="Distance_to_IT_Park_Km" min="0.5" max="25.0" step="0.5" value="4.5" oninput="updateVal('Distance_to_IT_Park_Km', parseFloat(this.value).toFixed(1) + ' Km'); triggerPrediction();">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <div class="input-header">
+                                    <label for="Furnishing_Status">Furnishing Status</label>
+                                    <span class="input-val" id="val-Furnishing_Status">Semi-Furnished</span>
+                                </div>
+                                <input type="range" id="Furnishing_Status" min="0" max="2" step="1" value="1" oninput="updateFurnishingVal(this.value); triggerPrediction();">
+                            </div>
+                            <div class="input-group">
+                                <div class="input-header">
+                                    <label for="Property_Age_Years">Property Age (Years)</label>
+                                    <span class="input-val" id="val-Property_Age_Years">3 Years Old</span>
+                                </div>
+                                <input type="range" id="Property_Age_Years" min="0" max="30" step="1" value="3" oninput="updateVal('Property_Age_Years', this.value + ' Years Old'); triggerPrediction();">
+                            </div>
+                        </div>
+
+                        <div class="toggle-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="Gated_Society_Amenities" checked onchange="triggerPrediction();">
+                                <span class="slider round"></span>
+                            </label>
+                            <div class="toggle-label">
+                                <strong>Premium Gated Society</strong>
+                                <span>Includes 24/7 Security, Power Backup, Clubhouse & Swimming Pool</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Valuation Column -->
+                <div class="card glass-card valuation-column">
+                    <div class="valuation-banner">
+                        <span class="banner-tag">LIVE INDIAN MARKET ESTIMATE</span>
+                        <div class="price-display" id="predicted-price">₹ --- Lakhs</div>
+                        <div class="price-range" id="price-range">Estimated Fair Market Range: ₹ --- - ₹ ---</div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-label">Rate per Sq. Ft.</span>
+                            <span class="metric-value" id="price-per-sqft">₹ --- / sqft</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">AI Confidence</span>
+                            <span class="metric-value text-emerald">High (R² = 95.9%)</span>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-section">
+                        <h3>Indian Pricing Value Drivers</h3>
+                        <p class="section-desc">Key local factors affecting property valuation:</p>
+                        
+                        <div class="driver-item">
+                            <div class="driver-info">
+                                <span>City Tier & Super Area</span>
+                                <span class="driver-val positive">Major Driver (+48%)</span>
+                            </div>
+                            <div class="progress-bar"><div class="fill fill-indigo" style="width: 90%"></div></div>
+                        </div>
+
+                        <div class="driver-item">
+                            <div class="driver-info">
+                                <span>Metro & IT Park Connectivity</span>
+                                <span class="driver-val positive">High Impact (+32%)</span>
+                            </div>
+                            <div class="progress-bar"><div class="fill fill-emerald" style="width: 78%"></div></div>
+                        </div>
+
+                        <div class="driver-item">
+                            <div class="driver-info">
+                                <span>Gated Society & Furnishing</span>
+                                <span class="driver-val neutral">Value Add (+20%)</span>
+                            </div>
+                            <div class="progress-bar"><div class="fill fill-violet" style="width: 55%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="action-footer">
+                        <button class="btn-primary" onclick="triggerPrediction(true)">
+                            <span>⚡ Instant Re-Calculate Valuation</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS TAB -->
+        <section id="analytics-tab" class="tab-content">
+            <div class="analytics-grid">
+                <div class="card glass-card">
+                    <h2>🏆 Indian Housing Algorithm Comparison</h2>
+                    <p class="section-desc">Evaluated on 440 holdout properties across diverse Indian tiers:</p>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>R² Score (Accuracy)</th>
+                                    <th>Mean Absolute Error (MAE)</th>
+                                    <th>Root Mean Sq Error (RMSE)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="model-comparison-body">
+                                <tr><td colspan="4" class="loading-cell">Loading Indian benchmarks...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card glass-card">
+                    <h2>🎯 Indian Real Estate Feature Weights</h2>
+                    <p class="section-desc">Relative influence of factors like Metro access, IT Parks, and BHK configuration:</p>
+                    <div id="feature-importance-list" class="importance-list">
+                        <div class="loading-cell">Loading importances...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATASET TAB -->
+        <section id="dataset-tab" class="tab-content">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <div>
+                        <h2>Indian Housing Market Dataset</h2>
+                        <p class="section-desc">Sample 15 records from the 2,200-property synthetic Indian real estate dataset.</p>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Area (SqFt)</th>
+                                <th>BHK</th>
+                                <th>Tier</th>
+                                <th>Rating</th>
+                                <th>Metro Dist</th>
+                                <th>IT Park Dist</th>
+                                <th>Furnished</th>
+                                <th>Gated Society</th>
+                                <th>Price (Lakhs ₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataset-body">
+                            <tr><td colspan="9" class="loading-cell">Loading dataset sample...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Aether Real Estate India • Tailored for Indian Metro, IT Corridor & Suburban Valuations</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
